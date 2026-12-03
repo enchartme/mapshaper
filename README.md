@@ -96,6 +96,43 @@ From the project directory, run `npm run build` to build both the cli and web UI
 
 Run `npm test` to run mapshaper's tests.
 
+## Hosting on Cloudflare Workers
+
+`wrangler.jsonc` configures the Worker name (`mapshaper`), static assets in
+`dist/`, and the custom build. Set the name there to match your existing Worker.
+Wrangler is pinned in the development dependencies and lockfile.
+
+In Cloudflare Workers Builds, leave **Build command** empty and set
+**Deploy command** to `npm run deploy`. Wrangler runs the configured build before
+deploying; setting a separate build command would build the app twice.
+
+Under **Settings > Build > Build variables and secrets**, set these five values:
+
+| Variable | Value |
+| --- | --- |
+| `MAPBOX_PRODUCTION_KEY` | Your public production token (`pk.`) |
+| `MAPBOX_LOCALHOST_KEY` | Your public localhost token (`pk.`) |
+| `MAPBOX_LIGHT_STYLE_ID` | `cmx7y8drq004s01qxbj2v7ohp` |
+| `MAPBOX_DARK_STYLE_ID` | `cmx7y9ym300jk01qw5rz1dvof` |
+| `MAPBOX_SATELLITE_STYLE_ID` | `cmx7yantb00ki01s8a1apensu` |
+
+Supply only the style IDs. `cloudflare/basemap.mjs` defines the account
+(`enchartme`), Mapbox GL version, and the Light, Dark, Satellite image labels and
+icons. The generated `dist/basemap.js` contains the public keys and style URLs.
+The old `MAPSHAPER_BASEMAP_JS` variable is no longer used.
+
+For local development with Node.js 24, copy `.env.example` to `.env`, replace the
+two token placeholders, and run `npm run dev:cloudflare`. Run
+`npm run build:cloudflare` to build without serving, or `npm run deploy` to build
+and deploy. The ignored `.env` file is optional; existing environment variables
+take precedence over its values.
+
+The build generates the app, documentation, and example archives using Node.js,
+without requiring system `make` or `zip` utilities. Deployment files are staged
+in the ignored `dist/` directory. The tracked `www/basemap.js` stays unchanged.
+Neither the local `.env` file nor this workflow's build scripts are copied into
+the deployed assets.
+
 ## Supporting mapshaper
 
 Mapshaper is free and open source. If it's useful to you or your organization, please consider supporting its continued development:

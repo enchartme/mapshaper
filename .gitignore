@@ -51,3 +51,8 @@ www/newsletter.html
 repro-clean-outline-winding/
 tmp/
 install-playwright-browsers
+/dist/
+/.wrangler/
+/.env
+/.env.*
+!/.env.example

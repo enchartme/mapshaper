@@ -25,6 +25,9 @@
   "scripts": {
     "test": "mocha test",
     "build": "rollup --config",
+    "build:cloudflare": "node build-cloudflare.mjs",
+    "dev:cloudflare": "wrangler dev",
+    "deploy": "wrangler deploy",
     "docs": "node build-docs.mjs",
     "roadmap": "node build-roadmap.mjs",
     "lint": "eslint --ext mjs src/",
@@ -94,7 +97,8 @@
     "rollup": "^4.44.1",
     "rollup-plugin-polyfill-node": "^0.13.0",
     "shell-quote": "^1.8.4",
-    "underscore": "^1.13.1"
+    "underscore": "^1.13.1",
+    "wrangler": "4.171.0"
   },
   "mocha": {
     "reporter": "dot",
