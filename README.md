@@ -133,6 +133,11 @@ in the ignored `dist/` directory. The tracked `www/basemap.js` stays unchanged.
 Neither the local `.env` file nor this workflow's build scripts are copied into
 the deployed assets.
 
+The build also adds an Encharted Media AB preservation notice to the deployed
+sponsor page, docs landing page, privacy page, and terms page. Its content and
+styles live in `cloudflare/archive-banner.*`; the upstream source pages remain
+unchanged. Privacy and terms notices identify the preserved upstream text.
+
 ## Supporting mapshaper
 
 Mapshaper is free and open source. If it's useful to you or your organization, please consider supporting its continued development:

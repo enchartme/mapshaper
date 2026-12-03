@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createBasemapConfig } from './cloudflare/basemap.mjs';
+import { injectArchiveBanner } from './cloudflare/archive-banner.mjs';
 import AdmZip from 'adm-zip';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -48,4 +49,5 @@ const output = path.join(root, 'dist');
 fs.rmSync(output, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'www'), output, { recursive: true });
 fs.writeFileSync(path.join(output, 'basemap.js'), 'window.mapboxParams = ' + JSON.stringify(basemap, null, 2) + ';\n');
+injectArchiveBanner(output);
 console.log('Cloudflare static assets ready in dist/');
